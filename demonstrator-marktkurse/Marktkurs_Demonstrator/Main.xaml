@@ -155,7 +155,7 @@
     <TryCatch DisplayName="Zugangsdaten ermitteln (Credential-Asset, sonst Demo-Fallback)" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
         <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_4">
-          <ui:GetRobotCredential AssetName="[dictConfig(&quot;PasswortAsset&quot;).ToString.Trim]" CacheStrategy="None" DisplayName="Credential-Asset aus Orchestrator lesen (Get Credential)" Password="[secPasswort]" Username="[strAssetBenutzer]" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1"/>
+          <ui:GetRobotCredential AssetName="[dictConfig(&quot;PasswortAsset&quot;).ToString.Trim]" DisplayName="Credential-Asset aus Orchestrator lesen (Get Credential)" Password="[secPasswort]" Username="[strAssetBenutzer]" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1"/>
           <If Condition="[Not String.IsNullOrWhiteSpace(strAssetBenutzer)]" DisplayName="Benutzer im Asset gesetzt?" sap2010:WorkflowViewState.IdRef="If_1">
             <If.Then>
               <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">

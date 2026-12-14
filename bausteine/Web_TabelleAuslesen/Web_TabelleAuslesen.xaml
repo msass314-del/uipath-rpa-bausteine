@@ -5,7 +5,7 @@
     <x:Property Name="out_Tabelle" Type="OutArgument(sd:DataTable)"/>
   </x:Members>
   <this:Web_TabelleAuslesen.in_SeitenUrl>
-    <InArgument x:TypeArguments="x:String">file:///C:/RPA/bausteine/_testseiten/tabelle.html</InArgument>
+    <InArgument x:TypeArguments="x:String">file:///C:/RPA/uipath-rpa-bausteine/bausteine/_testseiten/tabelle.html</InArgument>
   </this:Web_TabelleAuslesen.in_SeitenUrl>
   <mva:VisualBasic.Settings>
     <x:Null/>

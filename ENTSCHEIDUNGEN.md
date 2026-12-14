@@ -1,0 +1,26 @@
+# Design-Entscheidungen
+
+Stand: 14.12.2026
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| E1 | **Kein Zugriff auf Windows/UiPath Studio**: Alles auf Linux gebaut, kein Studio-Lauf. Jeder Workflow ist als „ungetestet – kein Windows/UiPath Studio verfügbar“ markiert. | Es war kein Windows-Rechner erreichbar und Studio läuft nur unter Windows. Lieber ehrlich „ungetestet“ als ein vorgetäuschter Test. |
+| E2 | XAML-Dateien **von Hand bzw. per Generator** erstellt (statt `uip rpa init`). | Die UiPath-CLI ist auf Linux nicht verfügbar. Aufbau nach den Regeln des UiPath-Skills `uipath-rpa` (Body in Sequence, `x:Class` = Pfad mit Unterstrich, `System.Private.CoreLib`, VB-Ausdrücke in `[ … ]`). |
+| E3 | Projekttyp **Process, Kompatibilität Windows, Sprache VB**, Paketlinie **24.10** (System 24.10.10, UIAutomation 24.10.14, Excel 2.24.6, PDF 3.14.1, Mail 1.24.1). | Vorgabe des Auftrags. 24.10 ist eine LTS-nahe, verbreitete Linie; die Versionen stammen aus dem offiziellen UiPath-Feed. Neuere Studios aktualisieren auf Wunsch. |
+| E4 | **Read/Write/Append Range *Workbook*** statt der modernen *Use Excel File*-Aktivitäten. | Kein installiertes Excel nötig, einfacheres XAML, so im Auftrag gefordert. Formatieren über *Set Range Color Workbook*. |
+| E5 | UI-Selektoren **per HTML-ID von Hand** (`<webctrl id='benutzer' tag='INPUT' />`), jede UI-Aktivität mit Anmerkung „in Studio mit Validate/Indicate bestätigen“. *Extract Table Data* trägt zusätzlich „TODO Indicate“ im Namen. | Ohne Live-Anwendung ist keine Erfassung möglich. Der UiPath-Skill verlangt in diesem Fall echte UI-Aktivitäten mit markierten Platzhaltern statt Log-Attrappen. Die IDs sind in den eigenen Testseiten garantiert stabil. |
+| E6 | **Passwort nie im Workflow**: *Get Credential* (Orchestrator-Asset `Marktkurs_Portal_Login`), sonst dokumentierter Fallback `DemoPasswortFallback` aus der Config, der **nur** für das fiktive lokale Portal gilt. Ist der Fallback leer, bricht der Prozess mit BusinessRuleException ab. | Erfüllt „nichts hart kodieren“ und erlaubt trotzdem einen lokalen Test ohne Orchestrator. Das Demo-Passwort ist fiktiv und in den HTML-Seiten ohnehin sichtbar. |
+| E7 | **Prüfreihenfolge** im Demonstrator: Fehler (Kurs leer/ungültig/≤ 0) → Prüfen (kein Vormonat) → Prüfen (Abweichung **>** Grenze) → OK. | Ein unbrauchbarer Kurs ist ein Fehler, egal wie der Vormonat aussieht. Genau 10 % gilt noch als OK (Auftrag: „> 10 %“). |
+| E8 | **Fehlender Vormonatskurs → „Prüfen“** (nicht Fehler, nicht OK). | Ohne Vergleichswert ist die Abweichungsprüfung nicht möglich. Der Kurs selbst ist aber gültig, deshalb manuelle Prüfung statt Upload. |
+| E9 | Kursformat vor dem Parsen per **regulärem Ausdruck** prüfen, dann `Decimal.Parse(…, NumberStyles.Number, CultureInfo("de-DE"))`. | `TryParse` mit ByRef ist in VB-Ausdrücken von Workflows unzuverlässig. Die Regex verhindert Exceptions bei Texten wie „n/a“. Decimal vermeidet Rundungsfehler. |
+| E10 | Vormonatskurse **vor der Schleife** in ein `Dictionary(ISIN → Decimal)`; bei doppelten ISINs zählt der erste Eintrag. | O(1)-Nachschlagen statt *Lookup Data Table* pro Zeile; keine Exception bei Duplikaten. |
+| E11 | `dtProtokoll` um **Zeile** und **Hinweis** ergänzt (geforderte Spalten ISIN, Kurs, Vormonat, Status bleiben). Der Kurs steht im Protokoll als Originaltext. | Nachvollziehbarkeit: auch ein leerer oder ungültiger Kurs ist im Protokoll sichtbar. |
+| E12 | „**Zeile N**“ = N-te Datenzeile der CSV, 1-basiert, ohne Kopfzeile. | Eindeutige Zählweise für Testfälle, Protokoll und Python-Gegenprobe. |
+| E13 | Fiktive ISINs `XFDEMO000001`–`XFDEMO000160` (12 Zeichen, ohne gültige Prüfziffer). | „XF“ ist kein ISO-Ländercode, damit ist eine Verwechslung mit echten Wertpapieren ausgeschlossen. |
+| E14 | Testdaten **reproduzierbar** per Python-Generator (fester Seed 20261130); alle anderen 156 Abweichungen liegen bei höchstens ±4,5 % (tatsächlich max. 4,48 %). | Weit genug von der 10-%-Grenze entfernt; Daten jederzeit neu erzeugbar. |
+| E15 | Portal-CSV wird im Browser aus derselben eingebetteten CSV erzeugt wie `Kursliste_30112026.csv` (UTF-8 mit BOM). | Download und statische Testdatei sind garantiert identisch (automatisch geprüft). |
+| E16 | Bausteine sind **eigenständige Projekte** mit genau einem Workflow und Standardwerten für den Einzeltest; DataTable-Eingaben laden ersatzweise Beispieldaten aus `Testdaten/`, wenn nichts übergeben wird. | Jeder Baustein ist allein lauffähig und trotzdem per *Invoke Workflow File* nutzbar. |
+| E17 | Filtern/Sortieren und Duplikate per **LINQ** statt *Filter/Sort Data Table*. | Die Werte liegen als deutscher Text vor und müssen numerisch verglichen werden. |
+| E18 | E-Mail-Baustein erzeugt nur eine **.eml-Datei** (*Save Mail Message*), keine Send-Aktivität. | Vorgabe „Entwurf, nicht versenden“; ohne Konto oder Server testbar. |
+| E19 | Config-Muster nach dem REFramework, aber **selbst geschrieben** (REFramework: MIT). | Kleiner, ohne Assets und Abhängigkeiten, gut zum Lernen; Lizenzfrage damit ohnehin unkritisch. |
+| E20 | Verzeichnis-/Dateinamen ohne Umlaute, Texte in Workflows weitgehend ohne Umlaute (Ausnahme: Statuswert „Prüfen“). | Robust gegenüber Codepages, Git und Studio unter verschiedenen Systemen. Der Statuswert entspricht der Vorgabe. |

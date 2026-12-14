@@ -6,7 +6,7 @@
     <x:Property Name="out_DateiPfad" Type="OutArgument(x:String)"/>
   </x:Members>
   <this:Web_DownloadAbwarten.in_SeitenUrl>
-    <InArgument x:TypeArguments="x:String">file:///C:/RPA/bausteine/_testseiten/download.html</InArgument>
+    <InArgument x:TypeArguments="x:String">file:///C:/RPA/uipath-rpa-bausteine/bausteine/_testseiten/download.html</InArgument>
   </this:Web_DownloadAbwarten.in_SeitenUrl>
   <this:Web_DownloadAbwarten.in_DownloadOrdner>
     <InArgument x:TypeArguments="x:String">%USERPROFILE%\Downloads</InArgument>

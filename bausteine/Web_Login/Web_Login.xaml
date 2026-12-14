@@ -7,7 +7,7 @@
     <x:Property Name="out_Angemeldet" Type="OutArgument(x:Boolean)"/>
   </x:Members>
   <this:Web_Login.in_PortalUrl>
-    <InArgument x:TypeArguments="x:String">file:///C:/RPA/bausteine/_testseiten/login.html</InArgument>
+    <InArgument x:TypeArguments="x:String">file:///C:/RPA/uipath-rpa-bausteine/bausteine/_testseiten/login.html</InArgument>
   </this:Web_Login.in_PortalUrl>
   <this:Web_Login.in_Benutzer>
     <InArgument x:TypeArguments="x:String">demo</InArgument>

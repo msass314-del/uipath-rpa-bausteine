@@ -9,7 +9,7 @@
     <x:Property Name="out_Bestaetigung" Type="OutArgument(x:String)"/>
   </x:Members>
   <this:Web_FormularAbsenden.in_SeitenUrl>
-    <InArgument x:TypeArguments="x:String">file:///C:/RPA/bausteine/_testseiten/formular.html</InArgument>
+    <InArgument x:TypeArguments="x:String">file:///C:/RPA/uipath-rpa-bausteine/bausteine/_testseiten/formular.html</InArgument>
   </this:Web_FormularAbsenden.in_SeitenUrl>
   <this:Web_FormularAbsenden.in_Name>
     <InArgument x:TypeArguments="x:String">Erika Beispiel</InArgument>

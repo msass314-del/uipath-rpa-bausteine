@@ -111,7 +111,6 @@ def schreibe_config():
         ("UploadDatei", "Upload_TRM.xlsx", "Dateiname der Upload-Datei (nur Status OK)."),
         ("ProtokollDatei", "Protokoll.xlsx", "Dateiname des Pruefprotokolls (alle Zeilen)."),
         ("Abweichungsgrenze", 0.10, "Maximale relative Abweichung zum Vormonat (0,10 = 10 %)."),
-        ("DownloadTimeoutSek", 60, "Wartezeit fuer den CSV-Download in Sekunden."),
     ]
     for e in eintraege:
         ws.append(list(e))
