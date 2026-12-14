@@ -1,5 +1,7 @@
 # uipath-rpa-bausteine
 
+> **Hinweis:** Geprüfte, in UiPath Studio erstellte Beispielprojekte findest du im neuen Repository [uipath-rpa-katalog](https://github.com/msass314-del/uipath-rpa-katalog).
+
 Lernbibliothek mit kleinen, wiederverwendbaren **UiPath-Bausteinen** und einem durchgängigen Beispielprozess (**Marktkursimport**). Alle Workflows sind eigene Studio-Projekte (Process, Windows, VB) mit Argumenten nach dem Schema `in_…`/`out_…`, damit sie sich per *Invoke Workflow File* in eigene Prozesse übernehmen lassen.
 
 > ⚠️ **Nur fiktive Testdaten.** Alle Firmen, Personen, Wertpapiere (ISINs mit Präfix `XFDEMO`), Beträge, Webseiten und E-Mail-Adressen (`@example.org`) sind frei erfunden. Es gibt keine echten Zugangsdaten im Repository. Das Passwort `demo1234` gehört ausschließlich zu den lokalen, fiktiven HTML-Testseiten.
