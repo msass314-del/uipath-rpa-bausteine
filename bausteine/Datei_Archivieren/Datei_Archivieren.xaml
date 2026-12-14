@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" mc:Ignorable="sap sap2010" x:Class="Datei_Archivieren">
+  <x:Members>
+    <x:Property Name="in_Dateipfad" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Archivordner" Type="InArgument(x:String)"/>
+    <x:Property Name="in_NurKopieren" Type="InArgument(x:Boolean)"/>
+    <x:Property Name="out_ArchivPfad" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <this:Datei_Archivieren.in_Dateipfad>
+    <InArgument x:TypeArguments="x:String">Testdaten\Bericht_fiktiv.txt</InArgument>
+  </this:Datei_Archivieren.in_Dateipfad>
+  <this:Datei_Archivieren.in_Archivordner>
+    <InArgument x:TypeArguments="x:String">Ausgabe\Archiv</InArgument>
+  </this:Datei_Archivieren.in_Archivordner>
+  <this:Datei_Archivieren.in_NurKopieren>
+    <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+  </this:Datei_Archivieren.in_NurKopieren>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Datei_Archivieren_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Datei archivieren" sap2010:WorkflowViewState.IdRef="Sequence_4">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="blnVorhanden"/>
+    </Sequence.Variables>
+    <ui:PathExists DisplayName="Datei vorhanden?" Exists="[blnVorhanden]" Path="[in_Dateipfad]" PathType="File" sap2010:WorkflowViewState.IdRef="PathExists_1"/>
+    <If Condition="[Not blnVorhanden]" DisplayName="Datei fehlt?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Throw DisplayName="Abbruch: Datei fehlt" Exception="[New FileNotFoundException(&quot;Datei nicht gefunden: &quot; &amp; in_Dateipfad)]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:CreateDirectory DisplayName="Archivordner anlegen" Path="[in_Archivordner]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1"/>
+    <Assign DisplayName="Neuen Namen mit Zeitstempel bilden" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_ArchivPfad]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(in_Archivordner, Path.GetFileNameWithoutExtension(in_Dateipfad) &amp; "_" &amp; Now.ToString("yyyyMMdd_HHmmss") &amp; Path.GetExtension(in_Dateipfad))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[in_NurKopieren]" DisplayName="Nur kopieren?" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:CopyFile Destination="[out_ArchivPfad]" DisplayName="Datei kopieren (Copy File)" Overwrite="False" Path="[in_Dateipfad]" sap2010:WorkflowViewState.IdRef="CopyFile_1"/>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <ui:MoveFile Destination="[out_ArchivPfad]" DisplayName="Datei verschieben (Move File)" Overwrite="False" Path="[in_Dateipfad]" sap2010:WorkflowViewState.IdRef="MoveFile_1"/>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:LogMessage DisplayName="Log: Ergebnis" Level="Info" Message="[&quot;Archiviert: &quot; &amp; out_ArchivPfad]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+  </Sequence>
+</Activity>

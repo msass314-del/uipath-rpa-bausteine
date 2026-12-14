@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Fiktives Login (nur Demo)</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:24px;max-width:760px}
+.demo{background:#fff3cd;border:1px solid #ffecb5;padding:8px 12px;margin-bottom:16px;font-weight:bold}
+label{display:block;margin-top:10px} input,textarea{width:100%;padding:6px;box-sizing:border-box}
+button{margin-top:14px;padding:8px 16px} table{border-collapse:collapse} td,th{border:1px solid #999;padding:4px 10px}</style>
+</head><body>
+<div class="demo">Nur Demo: lokale Testseite mit fiktiven Daten. Es wird nichts an einen Server gesendet.</div>
+<h1>Fiktives Login</h1>
+<label for="benutzer">Benutzer</label><input id="benutzer" type="text" autocomplete="off">
+<label for="passwort">Passwort</label><input id="passwort" type="password" autocomplete="off">
+<button id="btnAnmelden" type="button">Anmelden</button>
+<div id="status" style="margin-top:12px"></div>
+<p><small>Demo-Zugang: demo / demo1234 (fiktiv, Pruefung nur im Browser)</small></p>
+<script>
+document.getElementById("btnAnmelden").addEventListener("click", function () {
+  var ok = document.getElementById("benutzer").value === "demo" && document.getElementById("passwort").value === "demo1234";
+  document.getElementById("status").textContent = ok ? "Willkommen, demo!" : "Anmeldung fehlgeschlagen.";
+});
+</script>
+</body></html>

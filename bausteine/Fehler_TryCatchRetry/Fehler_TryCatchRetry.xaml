@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" mc:Ignorable="sap sap2010" x:Class="Fehler_TryCatchRetry">
+  <x:Members>
+    <x:Property Name="in_Dateipfad" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Versuche" Type="InArgument(x:Int32)"/>
+    <x:Property Name="out_Inhalt" Type="OutArgument(x:String)"/>
+    <x:Property Name="out_Fehlerart" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <this:Fehler_TryCatchRetry.in_Dateipfad>
+    <InArgument x:TypeArguments="x:String">Testdaten\Eingabe.txt</InArgument>
+  </this:Fehler_TryCatchRetry.in_Dateipfad>
+  <this:Fehler_TryCatchRetry.in_Versuche>
+    <InArgument x:TypeArguments="x:Int32">3</InArgument>
+  </this:Fehler_TryCatchRetry.in_Versuche>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Fehler_TryCatchRetry_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Fehlerbehandlung mit Retry" sap2010:WorkflowViewState.IdRef="Sequence_7">
+    <Assign DisplayName="Fehlerart zuruecksetzen" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_Fehlerart]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Lesen mit Fehlerbehandlung" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <ui:RetryScope DisplayName="Bis zu n-mal wiederholen (Retry Scope)" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+            <ui:RetryScope.NumberOfRetries>
+              <InArgument x:TypeArguments="x:Int32">[in_Versuche]</InArgument>
+            </ui:RetryScope.NumberOfRetries>
+            <ui:RetryScope.RetryInterval>
+              <InArgument x:TypeArguments="s:TimeSpan">[TimeSpan.FromSeconds(2)]</InArgument>
+            </ui:RetryScope.RetryInterval>
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <Sequence DisplayName="Aktion" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                  <ui:LogMessage DisplayName="Log: Versuch" Level="Info" Message="[&quot;Versuch: Datei lesen &quot; &amp; in_Dateipfad]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+                  <ui:ReadTextFile Content="[out_Inhalt]" DisplayName="Datei lesen (kann voruebergehend fehlschlagen)" FileName="[in_Dateipfad]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1"/>
+                </Sequence>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+            <ui:RetryScope.Condition>
+              <ActivityFunc x:TypeArguments="x:Boolean"/>
+            </ui:RetryScope.Condition>
+          </ui:RetryScope>
+          <If Condition="[String.IsNullOrWhiteSpace(out_Inhalt)]" DisplayName="Inhalt leer?" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <Throw DisplayName="Geschaeftsfehler ausloesen" Exception="[New BusinessRuleException(&quot;Datei ist leer - fachlich nicht verarbeitbar.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log: Erfolg" Level="Info" Message="[&quot;Gelesen: &quot; &amp; out_Inhalt.Length.ToString &amp; &quot; Zeichen&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch_1">
+          <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Assign DisplayName="Fehlerart Geschaeftsfehler" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_Fehlerart]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Geschaeftsfehler"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log: Geschaeftsfehler" Level="Warn" Message="[&quot;Geschaeftsfehler (kein Retry, Fachbereich informieren): &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <Assign DisplayName="Fehlerart Systemfehler" sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_Fehlerart]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Systemfehler"]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log: Systemfehler" Level="Error" Message="[&quot;Systemfehler nach allen Versuchen: &quot; &amp; exception.GetType.Name &amp; &quot; - &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+              <Rethrow DisplayName="Fehler weiterwerfen (Rethrow)" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <ui:LogMessage DisplayName="Log: Finally" Level="Info" Message="[&quot;Fehlerbehandlung abgeschlossen. Fehlerart: &quot; &amp; If(out_Fehlerart = &quot;&quot;, &quot;keine&quot;, out_Fehlerart)]" sap2010:WorkflowViewState.IdRef="LogMessage_5"/>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

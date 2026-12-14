@@ -1,0 +1,60 @@
+{
+  "name": "Daten_Duplikate",
+  "projectId": "0542bd0d-32df-5080-ab41-6df1bb021741",
+  "description": "Baustein (Lernbibliothek, fiktive Daten): Findet Zeilen mit doppeltem Schluessel und liefert eine bereinigte Tabelle (erstes Vorkommen).",
+  "main": "Daten_Duplikate.xaml",
+  "dependencies": {
+    "UiPath.Excel.Activities": "[2.24.6]",
+    "UiPath.System.Activities": "[24.10.10]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "24.10.1.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "DataContract",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*",
+      "*passwort*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Development",
+    "outputType": "Process",
+    "libraryOptions": {
+      "includeOriginalXaml": false,
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Daten_Duplikate.xaml",
+      "uniqueId": "e4e96a4e-4e9c-504a-b428-06900afdf3b1",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Excel_BereichSchreiben",
+  "projectId": "fab4f9e6-6364-50bc-8fa2-fb11ecc79eb1",
+  "description": "Baustein (Lernbibliothek, fiktive Daten): Schreibt eine DataTable ab einer Startzelle in ein Excel-Blatt.",
+  "main": "Excel_BereichSchreiben.xaml",
+  "dependencies": {
+    "UiPath.Excel.Activities": "[2.24.6]",
+    "UiPath.System.Activities": "[24.10.10]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "24.10.1.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "DataContract",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*",
+      "*passwort*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Development",
+    "outputType": "Process",
+    "libraryOptions": {
+      "includeOriginalXaml": false,
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Excel_BereichSchreiben.xaml",
+      "uniqueId": "43671d72-ff02-5b09-bd91-4f2aa284d9c5",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows"
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Fiktiver Download (nur Demo)</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:24px;max-width:760px}
+.demo{background:#fff3cd;border:1px solid #ffecb5;padding:8px 12px;margin-bottom:16px;font-weight:bold}
+label{display:block;margin-top:10px} input,textarea{width:100%;padding:6px;box-sizing:border-box}
+button{margin-top:14px;padding:8px 16px} table{border-collapse:collapse} td,th{border:1px solid #999;padding:4px 10px}</style>
+</head><body>
+<div class="demo">Nur Demo: lokale Testseite mit fiktiven Daten. Es wird nichts an einen Server gesendet.</div>
+<h1>Fiktiver Download</h1>
+<button id="btnDownload" type="button">Datei herunterladen</button>
+<script>
+document.getElementById("btnDownload").addEventListener("click", function () {
+  var text = "ID;Wert\r\n1;10,00\r\n2;20,50\r\n";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = "Testdownload_fiktiv.csv";
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+</script>
+</body></html>

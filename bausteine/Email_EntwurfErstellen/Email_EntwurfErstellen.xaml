@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:ui="http://schemas.uipath.com/workflow/activities" mc:Ignorable="sap sap2010" x:Class="Email_EntwurfErstellen">
+  <x:Members>
+    <x:Property Name="in_An" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Betreff" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Text" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Anhang" Type="InArgument(x:String)"/>
+    <x:Property Name="in_EmlPfad" Type="InArgument(x:String)"/>
+    <x:Property Name="out_EmlPfad" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <this:Email_EntwurfErstellen.in_An>
+    <InArgument x:TypeArguments="x:String">fachbereich@example.org</InArgument>
+  </this:Email_EntwurfErstellen.in_An>
+  <this:Email_EntwurfErstellen.in_Betreff>
+    <InArgument x:TypeArguments="x:String">Marktkursimport: Ergebnis (Test, fiktiv)</InArgument>
+  </this:Email_EntwurfErstellen.in_Betreff>
+  <this:Email_EntwurfErstellen.in_Text>
+    <InArgument x:TypeArguments="x:String">Hallo, anbei das Ergebnis des Testlaufs. Dies ist ein fiktiver Entwurf.</InArgument>
+  </this:Email_EntwurfErstellen.in_Text>
+  <this:Email_EntwurfErstellen.in_Anhang>
+    <InArgument x:TypeArguments="x:String"/>
+  </this:Email_EntwurfErstellen.in_Anhang>
+  <this:Email_EntwurfErstellen.in_EmlPfad>
+    <InArgument x:TypeArguments="x:String">Ausgabe\Entwurf.eml</InArgument>
+  </this:Email_EntwurfErstellen.in_EmlPfad>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Email_EntwurfErstellen_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Net.Mail</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="E-Mail-Entwurf erstellen (ohne Versand)" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="snm:MailMessage" Name="mailEntwurf"/>
+    </Sequence.Variables>
+    <Assign DisplayName="MailMessage im Speicher anlegen" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="snm:MailMessage">[mailEntwurf]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="snm:MailMessage">[New MailMessage("robot@example.org", in_An, in_Betreff, in_Text)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not String.IsNullOrWhiteSpace(in_Anhang)]" DisplayName="Anhang angegeben?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <InvokeMethod DisplayName="Anhang hinzufuegen" MethodName="Add" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+            <InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="snm:AttachmentCollection">[mailEntwurf.Attachments]</InArgument>
+            </InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="snm:Attachment">[New Attachment(in_Anhang)]</InArgument>
+          </InvokeMethod>
+        </Sequence>
+      </If.Then>
+    </If>
+    <ui:CreateDirectory DisplayName="Zielordner anlegen" Path="[Path.GetDirectoryName(Path.GetFullPath(in_EmlPfad))]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1"/>
+    <ui:SaveMailMessage DisplayName="Entwurf als .eml speichern (Save Mail Message)" FilePath="[in_EmlPfad]" MailMessage="[mailEntwurf]" sap2010:WorkflowViewState.IdRef="SaveMailMessage_1"/>
+    <Assign DisplayName="Pfad zurueckgeben" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_EmlPfad]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.GetFullPath(in_EmlPfad)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log: Ergebnis" Level="Info" Message="[&quot;Entwurf gespeichert (nicht versendet): &quot; &amp; out_EmlPfad]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+  </Sequence>
+</Activity>

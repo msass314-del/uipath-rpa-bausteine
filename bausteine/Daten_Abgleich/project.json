@@ -1,0 +1,60 @@
+{
+  "name": "Daten_Abgleich",
+  "projectId": "643e10fa-06b0-5b5f-b203-da5d3af80ef7",
+  "description": "Baustein (Lernbibliothek, fiktive Daten): Gleicht zwei Tabellen per Schluessel ab (Left Join) und liefert Zeilen ohne Partner.",
+  "main": "Daten_Abgleich.xaml",
+  "dependencies": {
+    "UiPath.Excel.Activities": "[2.24.6]",
+    "UiPath.System.Activities": "[24.10.10]"
+  },
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "24.10.1.0",
+  "projectVersion": "1.0.0",
+  "runtimeOptions": {
+    "autoDispose": false,
+    "netFrameworkLazyLoading": false,
+    "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
+    "workflowSerialization": "DataContract",
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*",
+      "*passwort*"
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": true,
+    "pipType": "ChildSession"
+  },
+  "designOptions": {
+    "projectProfile": "Development",
+    "outputType": "Process",
+    "libraryOptions": {
+      "includeOriginalXaml": false,
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "saveToCloud": false
+  },
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Daten_Abgleich.xaml",
+      "uniqueId": "76b2ae26-2a5d-5227-af11-9fe75884303d",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Windows"
+}

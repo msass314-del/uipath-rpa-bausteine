@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" mc:Ignorable="sap sap2010" x:Class="Daten_Plausibilitaet">
+  <x:Members>
+    <x:Property Name="in_Daten" Type="InArgument(sd:DataTable)"/>
+    <x:Property Name="in_Pflichtspalten" Type="InArgument(s:String[])"/>
+    <x:Property Name="in_Wertspalte" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Vorwertspalte" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Minimum" Type="InArgument(x:Decimal)"/>
+    <x:Property Name="in_Maximum" Type="InArgument(x:Decimal)"/>
+    <x:Property Name="in_MaxAbweichung" Type="InArgument(x:Decimal)"/>
+    <x:Property Name="out_Ergebnis" Type="OutArgument(sd:DataTable)"/>
+    <x:Property Name="out_AnzahlAuffaellig" Type="OutArgument(x:Int32)"/>
+  </x:Members>
+  <this:Daten_Plausibilitaet.in_Pflichtspalten>
+    <InArgument x:TypeArguments="s:String[]">[{"ID", "Wert"}]</InArgument>
+  </this:Daten_Plausibilitaet.in_Pflichtspalten>
+  <this:Daten_Plausibilitaet.in_Wertspalte>
+    <InArgument x:TypeArguments="x:String">Wert</InArgument>
+  </this:Daten_Plausibilitaet.in_Wertspalte>
+  <this:Daten_Plausibilitaet.in_Vorwertspalte>
+    <InArgument x:TypeArguments="x:String">Vorwert</InArgument>
+  </this:Daten_Plausibilitaet.in_Vorwertspalte>
+  <this:Daten_Plausibilitaet.in_Minimum>
+    <InArgument x:TypeArguments="x:Decimal">0.01</InArgument>
+  </this:Daten_Plausibilitaet.in_Minimum>
+  <this:Daten_Plausibilitaet.in_Maximum>
+    <InArgument x:TypeArguments="x:Decimal">10000</InArgument>
+  </this:Daten_Plausibilitaet.in_Maximum>
+  <this:Daten_Plausibilitaet.in_MaxAbweichung>
+    <InArgument x:TypeArguments="x:Decimal">0.1</InArgument>
+  </this:Daten_Plausibilitaet.in_MaxAbweichung>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Daten_Plausibilitaet_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Plausibilitaetspruefung" sap2010:WorkflowViewState.IdRef="Sequence_10">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtDaten"/>
+    </Sequence.Variables>
+    <Assign DisplayName="Eingabe uebernehmen" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dtDaten]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[in_Daten]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[dtDaten Is Nothing]" DisplayName="Keine Daten uebergeben?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <ui:LogMessage DisplayName="Log: Beispieldaten werden geladen" Level="Info" Message="[&quot;Keine Eingabedaten uebergeben - lade Beispieldaten Testdaten\Werte_fiktiv.csv&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+          <csv:ReadCsvFile DataTable="[dtDaten]" DelimitatorForViewModel="Semicolon" DisplayName="Beispieldaten lesen (Testdaten\Werte_fiktiv.csv)" Encoding="utf-8" FilePath="[&quot;Testdaten\Werte_fiktiv.csv&quot;]" IncludeColumnNames="True" sap2010:WorkflowViewState.IdRef="ReadCsvFile_1"/>
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Ergebnis als Kopie anlegen" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[out_Ergebnis]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[dtDaten.Copy()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddDataColumn x:TypeArguments="x:String" ColumnName="Status" DataTable="[out_Ergebnis]" DisplayName="Spalte Status hinzufuegen" sap2010:WorkflowViewState.IdRef="AddDataColumn_1"/>
+    <ui:AddDataColumn x:TypeArguments="x:String" ColumnName="Hinweis" DataTable="[out_Ergebnis]" DisplayName="Spalte Hinweis hinzufuegen" sap2010:WorkflowViewState.IdRef="AddDataColumn_2"/>
+    <Assign DisplayName="Zaehler zuruecksetzen" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_AnzahlAuffaellig]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEachRow CurrentIndex="{x:Null}" DataTable="[out_Ergebnis]" DisplayName="Jede Zeile pruefen" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_9">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="strFehlend"/>
+              <Variable x:TypeArguments="x:Boolean" Name="blnWertLesbar"/>
+              <Variable x:TypeArguments="x:Decimal" Name="decWert"/>
+              <Variable x:TypeArguments="x:Boolean" Name="blnVorwertLesbar"/>
+              <Variable x:TypeArguments="x:Decimal" Name="decVorwert"/>
+            </Sequence.Variables>
+            <Assign DisplayName="Leere Pflichtfelder ermitteln" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strFehlend]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[String.Join(", ", in_Pflichtspalten.Where(Function(c) IsDBNull(CurrentRow(c)) OrElse String.IsNullOrWhiteSpace(CurrentRow(c).ToString)))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Wert im deutschen Format?" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">[blnWertLesbar]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">[Regex.IsMatch(Convert.ToString(CurrentRow(in_Wertspalte)).Trim, "^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Wert parsen (de-DE)" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Decimal">[decWert]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Decimal">[If(blnWertLesbar, Decimal.Parse(Convert.ToString(CurrentRow(in_Wertspalte)).Trim, NumberStyles.Number, CultureInfo.GetCultureInfo("de-DE")), 0D)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Vorwert vorhanden?" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">[blnVorwertLesbar]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">[Regex.IsMatch(Convert.ToString(CurrentRow(in_Vorwertspalte)).Trim, "^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Vorwert parsen (de-DE)" sap2010:WorkflowViewState.IdRef="Assign_8">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Decimal">[decVorwert]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Decimal">[If(blnVorwertLesbar, Decimal.Parse(Convert.ToString(CurrentRow(in_Vorwertspalte)).Trim, NumberStyles.Number, CultureInfo.GetCultureInfo("de-DE")), 0D)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[strFehlend &lt;&gt; &quot;&quot;]" DisplayName="Pflichtfeld leer?" sap2010:WorkflowViewState.IdRef="If_4">
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <Assign DisplayName="Status Fehler" sap2010:WorkflowViewState.IdRef="Assign_9">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">["Fehler"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Hinweis Pflichtfeld" sap2010:WorkflowViewState.IdRef="Assign_10">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[CurrentRow("Hinweis")]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">["Pflichtfeld leer: " &amp; strFehlend]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <If Condition="[Not blnWertLesbar OrElse decWert &lt; in_Minimum OrElse decWert &gt; in_Maximum]" DisplayName="Wert nicht lesbar oder ausserhalb des Bereichs?" sap2010:WorkflowViewState.IdRef="If_3">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <Assign DisplayName="Status Fehler" sap2010:WorkflowViewState.IdRef="Assign_11">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Object">["Fehler"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Hinweis Wertebereich" sap2010:WorkflowViewState.IdRef="Assign_12">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Object">[CurrentRow("Hinweis")]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Object">["Wert nicht lesbar oder ausserhalb " &amp; in_Minimum.ToString &amp; " bis " &amp; in_Maximum.ToString]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <If Condition="[blnVorwertLesbar AndAlso decVorwert &lt;&gt; 0D AndAlso Math.Abs(decWert - decVorwert) / Math.Abs(decVorwert) &gt; in_MaxAbweichung]" DisplayName="Abweichung zum Vorwert zu gross?" sap2010:WorkflowViewState.IdRef="If_2">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                              <Assign DisplayName="Status Pruefen" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Object">["Prüfen"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Hinweis Abweichung" sap2010:WorkflowViewState.IdRef="Assign_14">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Object">[CurrentRow("Hinweis")]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Object">["Abweichung zum Vorwert " &amp; (Math.Abs(decWert - decVorwert) / Math.Abs(decVorwert) * 100D).ToString("N2", CultureInfo.GetCultureInfo("de-DE")) &amp; " %"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                              <Assign DisplayName="Status OK" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Object">[CurrentRow("Status")]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Object">["OK"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[CurrentRow(&quot;Status&quot;).ToString &lt;&gt; &quot;OK&quot;]" DisplayName="Auffaellig?" sap2010:WorkflowViewState.IdRef="If_5">
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <Assign DisplayName="Zaehler erhoehen" sap2010:WorkflowViewState.IdRef="Assign_16">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[out_AnzahlAuffaellig]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[out_AnzahlAuffaellig + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:LogMessage DisplayName="Log: Ergebnis" Level="Info" Message="[out_AnzahlAuffaellig.ToString &amp; &quot; von &quot; &amp; out_Ergebnis.Rows.Count.ToString &amp; &quot; Zeilen auffaellig&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+  </Sequence>
+</Activity>

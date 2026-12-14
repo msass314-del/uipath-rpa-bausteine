@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" mc:Ignorable="sap sap2010" x:Class="Ordner_Abarbeiten">
+  <x:Members>
+    <x:Property Name="in_Eingangsordner" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Muster" Type="InArgument(x:String)"/>
+    <x:Property Name="in_ErledigtOrdner" Type="InArgument(x:String)"/>
+    <x:Property Name="in_FehlerOrdner" Type="InArgument(x:String)"/>
+    <x:Property Name="out_AnzahlErledigt" Type="OutArgument(x:Int32)"/>
+    <x:Property Name="out_AnzahlFehler" Type="OutArgument(x:Int32)"/>
+  </x:Members>
+  <this:Ordner_Abarbeiten.in_Eingangsordner>
+    <InArgument x:TypeArguments="x:String">Testdaten\Eingang</InArgument>
+  </this:Ordner_Abarbeiten.in_Eingangsordner>
+  <this:Ordner_Abarbeiten.in_Muster>
+    <InArgument x:TypeArguments="x:String">*.csv</InArgument>
+  </this:Ordner_Abarbeiten.in_Muster>
+  <this:Ordner_Abarbeiten.in_ErledigtOrdner>
+    <InArgument x:TypeArguments="x:String">Ausgabe\Erledigt</InArgument>
+  </this:Ordner_Abarbeiten.in_ErledigtOrdner>
+  <this:Ordner_Abarbeiten.in_FehlerOrdner>
+    <InArgument x:TypeArguments="x:String">Ausgabe\Fehler</InArgument>
+  </this:Ordner_Abarbeiten.in_FehlerOrdner>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Ordner_Abarbeiten_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Ordner abarbeiten" sap2010:WorkflowViewState.IdRef="Sequence_5">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:String[]" Name="arrDateien"/>
+      <Variable x:TypeArguments="x:String" Name="strInhalt"/>
+    </Sequence.Variables>
+    <ui:CreateDirectory DisplayName="Erledigt-Ordner anlegen" Path="[in_ErledigtOrdner]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1"/>
+    <ui:CreateDirectory DisplayName="Fehler-Ordner anlegen" Path="[in_FehlerOrdner]" sap2010:WorkflowViewState.IdRef="CreateDirectory_2"/>
+    <Assign DisplayName="Dateien ermitteln (aelteste zuerst)" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="s:String[]">[arrDateien]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="s:String[]">[Directory.GetFiles(in_Eingangsordner, in_Muster).OrderBy(Function(f) File.GetLastWriteTime(f)).ToArray()]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log: Anzahl Dateien" Level="Info" Message="[arrDateien.Length.ToString &amp; &quot; Datei(en) gefunden in &quot; &amp; in_Eingangsordner]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+    <Assign DisplayName="Zaehler erledigt zuruecksetzen" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_AnzahlErledigt]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Zaehler Fehler zuruecksetzen" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_AnzahlFehler]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Fuer jede Datei" sap2010:WorkflowViewState.IdRef="ForEach_1">
+      <ui:ForEach.Values>
+        <InArgument x:TypeArguments="sc:IEnumerable">[arrDateien]</InArgument>
+      </ui:ForEach.Values>
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="strDatei"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <TryCatch DisplayName="Datei verarbeiten" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <TryCatch.Try>
+                <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <ui:LogMessage DisplayName="Log: Datei" Level="Info" Message="[&quot;Verarbeite &quot; &amp; Path.GetFileName(strDatei)]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+                  <ui:ReadTextFile Content="[strInhalt]" DisplayName="Datei lesen (Platzhalter fuer die Verarbeitung)" FileName="[strDatei]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1"/>
+                  <If Condition="[String.IsNullOrWhiteSpace(strInhalt)]" DisplayName="Datei leer?" sap2010:WorkflowViewState.IdRef="If_1">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                        <Throw DisplayName="Leere Datei als Geschaeftsfehler melden" Exception="[New BusinessRuleException(&quot;Datei ist leer: &quot; &amp; Path.GetFileName(strDatei))]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <ui:MoveFile DisplayName="Nach Erledigt verschieben" Destination="[Path.Combine(in_ErledigtOrdner, Path.GetFileName(strDatei))]" Overwrite="True" Path="[strDatei]" sap2010:WorkflowViewState.IdRef="MoveFile_1"/>
+                  <Assign DisplayName="Zaehler erledigt erhoehen" sap2010:WorkflowViewState.IdRef="Assign_4">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[out_AnzahlErledigt]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[out_AnzahlErledigt + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_1">
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                      <ui:LogMessage DisplayName="Log: Fehler" Level="Error" Message="[&quot;Fehler bei &quot; &amp; Path.GetFileName(strDatei) &amp; &quot;: &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+                      <ui:MoveFile DisplayName="Nach Fehler verschieben" Destination="[Path.Combine(in_FehlerOrdner, Path.GetFileName(strDatei))]" Overwrite="True" Path="[strDatei]" sap2010:WorkflowViewState.IdRef="MoveFile_2"/>
+                      <Assign DisplayName="Zaehler Fehler erhoehen" sap2010:WorkflowViewState.IdRef="Assign_5">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Int32">[out_AnzahlFehler]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Int32">[out_AnzahlFehler + 1]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+    <ui:LogMessage DisplayName="Log: Ergebnis" Level="Info" Message="[&quot;Erledigt: &quot; &amp; out_AnzahlErledigt.ToString &amp; &quot;, Fehler: &quot; &amp; out_AnzahlFehler.ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+  </Sequence>
+</Activity>

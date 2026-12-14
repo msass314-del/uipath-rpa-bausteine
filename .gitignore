@@ -1,0 +1,40 @@
+# UiPath Studio – lokale/generierte Ordner
+.local/
+.objects/
+.settings/
+.project/
+.screenshots/
+.tmh/
+.entities/
+.templates/
+
+# Logs und Laufzeitausgaben
+*.log
+Ausgabe/
+**/Ausgabe/
+Output/
+
+# Excel-/Office-Sperrdateien
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Betriebssystem/Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Sicherheit: niemals Zugangsdaten committen
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+.env.*
+secrets*.json

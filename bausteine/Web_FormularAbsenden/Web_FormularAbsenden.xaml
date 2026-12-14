@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" mc:Ignorable="sap sap2010" x:Class="Web_FormularAbsenden">
+  <x:Members>
+    <x:Property Name="in_SeitenUrl" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Name" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Email" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Betrag" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Kommentar" Type="InArgument(x:String)"/>
+    <x:Property Name="out_Bestaetigung" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <this:Web_FormularAbsenden.in_SeitenUrl>
+    <InArgument x:TypeArguments="x:String">file:///C:/RPA/bausteine/_testseiten/formular.html</InArgument>
+  </this:Web_FormularAbsenden.in_SeitenUrl>
+  <this:Web_FormularAbsenden.in_Name>
+    <InArgument x:TypeArguments="x:String">Erika Beispiel</InArgument>
+  </this:Web_FormularAbsenden.in_Name>
+  <this:Web_FormularAbsenden.in_Email>
+    <InArgument x:TypeArguments="x:String">erika.beispiel@example.org</InArgument>
+  </this:Web_FormularAbsenden.in_Email>
+  <this:Web_FormularAbsenden.in_Betrag>
+    <InArgument x:TypeArguments="x:String">1.234,56</InArgument>
+  </this:Web_FormularAbsenden.in_Betrag>
+  <this:Web_FormularAbsenden.in_Kommentar>
+    <InArgument x:TypeArguments="x:String">Testeingabe (fiktiv)</InArgument>
+  </this:Web_FormularAbsenden.in_Kommentar>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Web_FormularAbsenden_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Formular ausfuellen und absenden" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="IfOpenedByAppBrowser" DisplayName="Formularseite in Chrome (Use Application/Browser)" InteractionMode="Simulate" OpenMode="Always" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" sap2010:Annotation.AnnotationText="Chrome mit aktiver UiPath-Erweiterung. Fuer file://-Seiten in den Erweiterungs-Einstellungen Zugriff auf Datei-URLs erlauben.">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_1">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Name eintragen (#name)" EmptyFieldMode="SingleLine" Text="[in_Name]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NTypeInto_1">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" FriendlyName="Name" FullSelectorArgument="&lt;webctrl id='name' tag='INPUT' /&gt;" SearchSteps="Selector"/>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="E-Mail eintragen (#email)" EmptyFieldMode="SingleLine" Text="[in_Email]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NTypeInto_2">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" FriendlyName="E-Mail" FullSelectorArgument="&lt;webctrl id='email' tag='INPUT' /&gt;" SearchSteps="Selector"/>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Betrag eintragen (#betrag)" EmptyFieldMode="SingleLine" Text="[in_Betrag]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NTypeInto_3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" FriendlyName="Betrag" FullSelectorArgument="&lt;webctrl id='betrag' tag='INPUT' /&gt;" SearchSteps="Selector"/>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Kommentar eintragen (#kommentar)" EmptyFieldMode="SingleLine" Text="[in_Kommentar]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NTypeInto_4">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" FriendlyName="Kommentar" FullSelectorArgument="&lt;webctrl id='kommentar' tag='TEXTAREA' /&gt;" SearchSteps="Selector"/>
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Absenden klicken (#btnAbsenden)" KeyModifiers="None" MouseButton="Left" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NClick_1">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" FriendlyName="Absenden" FullSelectorArgument="&lt;webctrl id='btnAbsenden' tag='BUTTON' /&gt;" SearchSteps="Selector"/>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NGetText DisplayName="Bestaetigung lesen (#bestaetigung)" TextString="[out_Bestaetigung]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NGetText_1">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="Text" FriendlyName="Bestaetigung" FullSelectorArgument="&lt;webctrl id='bestaetigung' tag='DIV' /&gt;" SearchSteps="Selector"/>
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <ui:LogMessage DisplayName="Log: Bestaetigung" Level="Info" Message="[&quot;Bestaetigung: &quot; &amp; out_Bestaetigung]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Fiktives Formular*' /&gt;" Url="[in_SeitenUrl]"/>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" mc:Ignorable="sap sap2010" x:Class="Text_LesenSchreiben">
+  <x:Members>
+    <x:Property Name="in_Pfad" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Text" Type="InArgument(x:String)"/>
+    <x:Property Name="in_Anhaengen" Type="InArgument(x:Boolean)"/>
+    <x:Property Name="out_Inhalt" Type="OutArgument(x:String)"/>
+  </x:Members>
+  <this:Text_LesenSchreiben.in_Pfad>
+    <InArgument x:TypeArguments="x:String">Ausgabe\Notiz.txt</InArgument>
+  </this:Text_LesenSchreiben.in_Pfad>
+  <this:Text_LesenSchreiben.in_Text>
+    <InArgument x:TypeArguments="x:String">Testzeile (fiktiv)</InArgument>
+  </this:Text_LesenSchreiben.in_Text>
+  <this:Text_LesenSchreiben.in_Anhaengen>
+    <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+  </this:Text_LesenSchreiben.in_Anhaengen>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Text_LesenSchreiben_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Textdatei lesen und schreiben" sap2010:WorkflowViewState.IdRef="Sequence_3">
+    <ui:CreateDirectory DisplayName="Zielordner anlegen" Path="[Path.GetDirectoryName(Path.GetFullPath(in_Pfad))]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1"/>
+    <If Condition="[in_Anhaengen]" DisplayName="Anhaengen oder ueberschreiben?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <ui:AppendLine DisplayName="Zeile anhaengen (Append Line)" FileName="[in_Pfad]" Text="[in_Text]" sap2010:WorkflowViewState.IdRef="AppendLine_1"/>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <ui:WriteTextFile DisplayName="Datei ueberschreiben (Write Text File)" FileName="[in_Pfad]" Text="[in_Text]" sap2010:WorkflowViewState.IdRef="WriteTextFile_1"/>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:ReadTextFile Content="[out_Inhalt]" DisplayName="Datei lesen (Read Text File)" FileName="[in_Pfad]" sap2010:WorkflowViewState.IdRef="ReadTextFile_1"/>
+    <ui:LogMessage DisplayName="Log: Ergebnis" Level="Info" Message="[&quot;Datei enthaelt &quot; &amp; out_Inhalt.Length.ToString &amp; &quot; Zeichen&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+  </Sequence>
+</Activity>

@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:csv="clr-namespace:UiPath.CSV.Activities;assembly=UiPath.Excel.Activities" xmlns:excel="clr-namespace:UiPath.Excel.Activities;assembly=UiPath.Excel.Activities" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" mc:Ignorable="sap sap2010" x:Class="Main">
+  <x:Members>
+    <x:Property Name="in_ConfigPfad" Type="InArgument(x:String)"/>
+  </x:Members>
+  <this:Main.in_ConfigPfad>
+    <InArgument x:TypeArguments="x:String">Data\Config.xlsx</InArgument>
+  </this:Main.in_ConfigPfad>
+  <mva:VisualBasic.Settings>
+    <x:Null/>
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Main_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Net</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities.Core</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Marktkursimport - Hauptablauf" sap2010:WorkflowViewState.IdRef="Sequence_21">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="dictConfig"/>
+      <Variable x:TypeArguments="x:String" Name="strPortalUrl"/>
+      <Variable x:TypeArguments="x:String" Name="strBenutzer"/>
+      <Variable x:TypeArguments="x:String" Name="strAssetBenutzer"/>
+      <Variable x:TypeArguments="ss:SecureString" Name="secPasswort"/>
+      <Variable x:TypeArguments="x:String" Name="strDownloadOrdner"/>
+      <Variable x:TypeArguments="si:FileInfo" Name="fiDownload"/>
+      <Variable x:TypeArguments="x:String" Name="strCsvPfad"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtPortal"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtVormonat"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtUpload"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtProtokoll"/>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:Decimal)" Name="dictVormonat"/>
+      <Variable x:TypeArguments="x:Decimal" Name="decGrenze"/>
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="intOk"/>
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="intPruefen"/>
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="intFehler"/>
+      <Variable x:TypeArguments="x:Int32" Name="intIndex"/>
+      <Variable x:TypeArguments="x:String" Name="strAusgabeOrdner"/>
+      <Variable x:TypeArguments="x:String" Name="strUploadPfad"/>
+      <Variable x:TypeArguments="x:String" Name="strProtokollPfad"/>
+      <Variable x:TypeArguments="x:String" Name="strZusammenfassung"/>
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log: Start" Level="Info" Message="[&quot;Marktkursimport gestartet (fiktive Demo).&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_12"/>
+    <ui:InvokeWorkflowFile DisplayName="Konfiguration lesen (Config_Lesen.xaml)" UnSafe="False" WorkflowFileName="Workflows\Config_Lesen.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+      <ui:InvokeWorkflowFile.Arguments>
+        <scg:Dictionary x:TypeArguments="x:String, Argument">
+          <InArgument x:TypeArguments="x:String" x:Key="in_ConfigPfad">[in_ConfigPfad]</InArgument>
+          <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="out_Config">[dictConfig]</OutArgument>
+        </scg:Dictionary>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Portal-URL aus Config" sap2010:WorkflowViewState.IdRef="Assign_24">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strPortalUrl]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[dictConfig("PortalUrl").ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Benutzer aus Config" sap2010:WorkflowViewState.IdRef="Assign_25">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strBenutzer]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[dictConfig("Benutzer").ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Download-Ordner aus Config" sap2010:WorkflowViewState.IdRef="Assign_26">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strDownloadOrdner]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Environment.ExpandEnvironmentVariables(dictConfig("DownloadOrdner").ToString.Trim)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Ausgabeordner aus Config" sap2010:WorkflowViewState.IdRef="Assign_27">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strAusgabeOrdner]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Environment.ExpandEnvironmentVariables(dictConfig("AusgabeOrdner").ToString.Trim)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Pfad Upload-Datei" sap2010:WorkflowViewState.IdRef="Assign_28">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strUploadPfad]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(strAusgabeOrdner, dictConfig("UploadDatei").ToString.Trim)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Pfad Protokolldatei" sap2010:WorkflowViewState.IdRef="Assign_29">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strProtokollPfad]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(strAusgabeOrdner, dictConfig("ProtokollDatei").ToString.Trim)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Abweichungsgrenze aus Config" sap2010:WorkflowViewState.IdRef="Assign_30">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Decimal">[decGrenze]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Decimal">[Convert.ToDecimal(dictConfig("Abweichungsgrenze"), CultureInfo.InvariantCulture)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Zugangsdaten ermitteln (Credential-Asset, sonst Demo-Fallback)" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <ui:GetRobotCredential AssetName="[dictConfig(&quot;PasswortAsset&quot;).ToString.Trim]" CacheStrategy="None" DisplayName="Credential-Asset aus Orchestrator lesen (Get Credential)" Password="[secPasswort]" Username="[strAssetBenutzer]" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1"/>
+          <If Condition="[Not String.IsNullOrWhiteSpace(strAssetBenutzer)]" DisplayName="Benutzer im Asset gesetzt?" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                <Assign DisplayName="Benutzer aus dem Asset uebernehmen" sap2010:WorkflowViewState.IdRef="Assign_1">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strBenutzer]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[strAssetBenutzer]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:LogMessage DisplayName="Log: Asset verwendet" Level="Info" Message="[&quot;Zugangsdaten aus Credential-Asset geladen.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <ui:LogMessage DisplayName="Log: Fallback auf Demo-Passwort" Level="Warn" Message="[&quot;Credential-Asset nicht verfuegbar (&quot; &amp; exception.Message &amp; &quot;). Fallback auf das FIKTIVE Demo-Passwort aus der Config - nur fuer das lokale Testportal.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+              <If Condition="[Not dictConfig.ContainsKey(&quot;DemoPasswortFallback&quot;) OrElse String.IsNullOrWhiteSpace(Convert.ToString(dictConfig(&quot;DemoPasswortFallback&quot;)))]" DisplayName="Fallback leer?" sap2010:WorkflowViewState.IdRef="If_2">
+                <If.Then>
+                  <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <Throw DisplayName="Abbruch: kein Passwort verfuegbar" Exception="[New BusinessRuleException(&quot;Kein Passwort verfuegbar: weder Credential-Asset noch DemoPasswortFallback gesetzt.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+                  </Sequence>
+                </If.Then>
+              </If>
+              <Assign DisplayName="Demo-Passwort als SecureString setzen" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="ss:SecureString">[secPasswort]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="ss:SecureString">[New System.Net.NetworkCredential(String.Empty, dictConfig("DemoPasswortFallback").ToString.Trim).SecurePassword]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch DisplayName="Portal: Anmeldung und CSV-Export" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <ui:LogMessage DisplayName="Log: Portal wird geoeffnet" Level="Info" Message="[&quot;Oeffne Portal: &quot; &amp; strPortalUrl]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="IfOpenedByAppBrowser" DisplayName="Fiktives Bankportal in Chrome (Use Application/Browser)" InteractionMode="Simulate" OpenMode="Always" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" sap2010:Annotation.AnnotationText="Chrome mit aktiver UiPath-Erweiterung. Fuer file://-Seiten in den Erweiterungs-Einstellungen Zugriff auf Datei-URLs erlauben.">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData"/>
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Benutzer eintragen (#benutzer)" EmptyFieldMode="SingleLine" Text="[strBenutzer]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NTypeInto_1">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable ElementType="InputBox" FriendlyName="Benutzer" FullSelectorArgument="&lt;webctrl id='benutzer' tag='INPUT' /&gt;" SearchSteps="Selector"/>
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Passwort eintragen (#passwort)" EmptyFieldMode="SingleLine" SecureText="[secPasswort]" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NTypeInto_2">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable ElementType="InputBox" FriendlyName="Passwort" FullSelectorArgument="&lt;webctrl id='passwort' tag='INPUT' /&gt;" SearchSteps="Selector"/>
+                    </uix:NTypeInto.Target>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Anmelden klicken (#btnAnmelden)" KeyModifiers="None" MouseButton="Left" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NClick_1">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable ElementType="Button" FriendlyName="Anmelden" FullSelectorArgument="&lt;webctrl id='btnAnmelden' tag='BUTTON' /&gt;" SearchSteps="Selector"/>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <ui:LogMessage DisplayName="Log: Angemeldet" Level="Info" Message="[&quot;Anmeldung abgeschickt, starte CSV-Export.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+                  <ui:GetLastDownloadedFile DisplayName="Auf CSV-Download warten (Wait for Download)" DownloadsFolder="[strDownloadOrdner]" File="[fiDownload]" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_1" sap2010:Annotation.AnnotationText="Wait for Download: die Aktivitaet, die den Download ausloest, liegt im Rumpf. Eigenschaftsnamen in Studio pruefen (Paketversion).">
+                    <ui:GetLastDownloadedFile.ActivityBody>
+                      <ActivityAction>
+                        <Sequence DisplayName="Download ausloesen" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Kursliste exportieren klicken (#btnExport)" KeyModifiers="None" MouseButton="Left" sap2010:Annotation.AnnotationText="Selektor per HTML-ID von Hand geschrieben (keine Live-Erfassung moeglich). In Studio einmal mit 'Validate'/'Indicate' bestaetigen." sap2010:WorkflowViewState.IdRef="NClick_2">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable ElementType="Button" FriendlyName="Kursliste exportieren (CSV)" FullSelectorArgument="&lt;webctrl id='btnExport' tag='BUTTON' /&gt;" SearchSteps="Selector"/>
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:GetLastDownloadedFile.ActivityBody>
+                  </ui:GetLastDownloadedFile>
+                  <Assign DisplayName="Pfad der heruntergeladenen CSV merken" sap2010:WorkflowViewState.IdRef="Assign_3">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strCsvPfad]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[fiDownload.FullName]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:LogMessage DisplayName="Log: Download-Pfad" Level="Info" Message="[&quot;Download abgeschlossen: &quot; &amp; strCsvPfad]" sap2010:WorkflowViewState.IdRef="LogMessage_5"/>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Fiktivbank Kursservice*' /&gt;" Url="[strPortalUrl]"/>
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <ui:LogMessage DisplayName="Log: Fehler im Portal" Level="Error" Message="[&quot;Portalschritt fehlgeschlagen: &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_6"/>
+              <Rethrow DisplayName="Fehler weiterwerfen (Rethrow)" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch DisplayName="Dateien einlesen (CSV und Vormonat)" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <csv:ReadCsvFile DataTable="[dtPortal]" DelimitatorForViewModel="Semicolon" DisplayName="Kursliste lesen (Read CSV, Semikolon, Kopfzeile)" Encoding="utf-8" FilePath="[strCsvPfad]" IncludeColumnNames="True" sap2010:WorkflowViewState.IdRef="ReadCsvFile_1"/>
+          <excel:ReadRange AddHeaders="True" DataTable="[dtVormonat]" DisplayName="Vormonatskurse lesen (Read Range Workbook)" Range="[&quot;&quot;]" SheetName="[dictConfig(&quot;VormonatBlatt&quot;).ToString.Trim]" WorkbookPath="[dictConfig(&quot;VormonatPfad&quot;).ToString.Trim]" sap2010:WorkflowViewState.IdRef="ReadRange_1"/>
+          <ui:LogMessage DisplayName="Log: Anzahl eingelesener Zeilen" Level="Info" Message="[&quot;Eingelesen: &quot; &amp; dtPortal.Rows.Count.ToString &amp; &quot; Portalzeilen, &quot; &amp; dtVormonat.Rows.Count.ToString &amp; &quot; Vormonatskurse&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_7"/>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_3">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <ui:LogMessage DisplayName="Log: Fehler beim Einlesen" Level="Error" Message="[&quot;Einlesen fehlgeschlagen: &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_8"/>
+              <Rethrow DisplayName="Fehler weiterwerfen (Rethrow)" sap2010:WorkflowViewState.IdRef="Rethrow_2"/>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:BuildDataTable DataTable="[dtUpload]" DisplayName="Tabelle dtUpload anlegen (Build Data Table)" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;Upload&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;Upload&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;ISIN&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Kurs&quot; type=&quot;xs:decimal&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" sap2010:WorkflowViewState.IdRef="BuildDataTable_1"/>
+    <ui:BuildDataTable DataTable="[dtProtokoll]" DisplayName="Tabelle dtProtokoll anlegen (Build Data Table)" TableInfo="&lt;NewDataSet&gt;&lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;Protokoll&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&lt;xs:complexType&gt;&lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&lt;xs:element name=&quot;Protokoll&quot;&gt;&lt;xs:complexType&gt;&lt;xs:sequence&gt;&lt;xs:element name=&quot;Zeile&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;ISIN&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Kurs&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Vormonat&quot; type=&quot;xs:decimal&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Status&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;xs:element name=&quot;Hinweis&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&lt;/xs:sequence&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:choice&gt;&lt;/xs:complexType&gt;&lt;/xs:element&gt;&lt;/xs:schema&gt;&lt;/NewDataSet&gt;" sap2010:WorkflowViewState.IdRef="BuildDataTable_2"/>
+    <Assign DisplayName="Vormonatskurse als Dictionary ISIN -&gt; Kurs" sap2010:WorkflowViewState.IdRef="Assign_31">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Decimal)">[dictVormonat]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Decimal)">[dtVormonat.AsEnumerable().Where(Function(r) Not IsDBNull(r("ISIN")) AndAlso Not IsDBNull(r("Kurs")) AndAlso r("ISIN").ToString.Trim &lt;&gt; "").GroupBy(Function(r) r("ISIN").ToString.Trim).ToDictionary(Function(g) g.Key, Function(g) Convert.ToDecimal(g.First()("Kurs"), CultureInfo.InvariantCulture))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log: Vormonat bereit" Level="Info" Message="[&quot;Vormonats-Dictionary: &quot; &amp; dictVormonat.Count.ToString &amp; &quot; ISINs, Grenze &quot; &amp; decGrenze.ToString(CultureInfo.InvariantCulture)]" sap2010:WorkflowViewState.IdRef="LogMessage_13"/>
+    <ui:ForEachRow CurrentIndex="[intIndex]" DataTable="[dtPortal]" DisplayName="Jede Portalzeile pruefen (For Each Row)" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_18">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Int32" Name="intZeile"/>
+              <Variable x:TypeArguments="x:String" Name="strIsin"/>
+              <Variable x:TypeArguments="x:String" Name="strKursRoh"/>
+              <Variable x:TypeArguments="x:Boolean" Name="blnKursGueltig"/>
+              <Variable x:TypeArguments="x:Decimal" Name="decKurs"/>
+              <Variable x:TypeArguments="x:Boolean" Name="blnVormonatVorhanden"/>
+              <Variable x:TypeArguments="x:Decimal" Name="decVormonat"/>
+              <Variable x:TypeArguments="x:Decimal" Name="decAbweichung"/>
+              <Variable x:TypeArguments="x:String" Name="strStatus"/>
+              <Variable x:TypeArguments="x:String" Name="strHinweis"/>
+            </Sequence.Variables>
+            <Assign DisplayName="Zeilennummer (1-basiert, ohne Kopf)" sap2010:WorkflowViewState.IdRef="Assign_4">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[intZeile]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[intIndex + 1]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="ISIN lesen" sap2010:WorkflowViewState.IdRef="Assign_5">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strIsin]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[If(IsDBNull(CurrentRow("ISIN")), "", CurrentRow("ISIN").ToString.Trim)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Kurstext lesen" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[strKursRoh]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[If(IsDBNull(CurrentRow("Kurs")), "", CurrentRow("Kurs").ToString.Trim)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Deutsches Zahlenformat pruefen" sap2010:WorkflowViewState.IdRef="Assign_7">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">[blnKursGueltig]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">[Regex.IsMatch(strKursRoh, "^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Kurs parsen (de-DE)" sap2010:WorkflowViewState.IdRef="Assign_8">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Decimal">[decKurs]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Decimal">[If(blnKursGueltig, Decimal.Parse(strKursRoh, NumberStyles.Number, CultureInfo.GetCultureInfo("de-DE")), 0D)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Vormonatskurs vorhanden?" sap2010:WorkflowViewState.IdRef="Assign_9">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">[blnVormonatVorhanden]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">[dictVormonat.ContainsKey(strIsin)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Vormonatskurs nachschlagen" sap2010:WorkflowViewState.IdRef="Assign_10">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Decimal">[decVormonat]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Decimal">[If(blnVormonatVorhanden, dictVormonat(strIsin), 0D)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <If Condition="[Not blnKursGueltig OrElse decKurs &lt;= 0D]" DisplayName="Kurs leer, ungueltig oder &lt;= 0?" sap2010:WorkflowViewState.IdRef="If_5">
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                  <Assign DisplayName="Status = Fehler" sap2010:WorkflowViewState.IdRef="Assign_11">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strStatus]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">["Fehler"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Hinweis Fehler" sap2010:WorkflowViewState.IdRef="Assign_12">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[strHinweis]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[If(strKursRoh = "", "Kurs fehlt", "Kurs ungueltig oder &lt;= 0: " &amp; strKursRoh)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Zaehler Fehler erhoehen" sap2010:WorkflowViewState.IdRef="Assign_13">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[intFehler]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[intFehler + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                  <If Condition="[Not blnVormonatVorhanden OrElse decVormonat &lt;= 0D]" DisplayName="Vormonatskurs fehlt?" sap2010:WorkflowViewState.IdRef="If_4">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                        <Assign DisplayName="Status = Pruefen (kein Vormonat)" sap2010:WorkflowViewState.IdRef="Assign_14">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[strStatus]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">["Prüfen"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Hinweis fehlender Vormonat" sap2010:WorkflowViewState.IdRef="Assign_15">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[strHinweis]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">["Kein Vormonatskurs zur ISIN gefunden"]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Zaehler Pruefen erhoehen" sap2010:WorkflowViewState.IdRef="Assign_16">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[intPruefen]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[intPruefen + 1]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <Assign DisplayName="Relative Abweichung berechnen" sap2010:WorkflowViewState.IdRef="Assign_17">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Decimal">[decAbweichung]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Decimal">[Math.Abs(decKurs - decVormonat) / decVormonat]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <If Condition="[decAbweichung &gt; decGrenze]" DisplayName="Abweichung groesser als Grenze?" sap2010:WorkflowViewState.IdRef="If_3">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                              <Assign DisplayName="Status = Pruefen (Abweichung)" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strStatus]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">["Prüfen"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Hinweis Abweichung" sap2010:WorkflowViewState.IdRef="Assign_19">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strHinweis]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">["Abweichung " &amp; (decAbweichung * 100D).ToString("N2", CultureInfo.GetCultureInfo("de-DE")) &amp; " %"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Zaehler Pruefen erhoehen" sap2010:WorkflowViewState.IdRef="Assign_20">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[intPruefen]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[intPruefen + 1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                              <Assign DisplayName="Status = OK" sap2010:WorkflowViewState.IdRef="Assign_21">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strStatus]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">["OK"]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Kein Hinweis" sap2010:WorkflowViewState.IdRef="Assign_22">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[strHinweis]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {strIsin, decKurs}]" DataTable="[dtUpload]" DisplayName="Zeile in Upload-Tabelle uebernehmen" sap2010:WorkflowViewState.IdRef="AddDataRow_1"/>
+                              <Assign DisplayName="Zaehler OK erhoehen" sap2010:WorkflowViewState.IdRef="Assign_23">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[intOk]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[intOk + 1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </If.Else>
+            </If>
+            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {intZeile, strIsin, strKursRoh, If(blnVormonatVorhanden, CObj(decVormonat), CObj(DBNull.Value)), strStatus, strHinweis}]" DataTable="[dtProtokoll]" DisplayName="Zeile ins Protokoll schreiben" sap2010:WorkflowViewState.IdRef="AddDataRow_2"/>
+            <If Condition="[strStatus &lt;&gt; &quot;OK&quot;]" DisplayName="Auffaellige Zeile protokollieren?" sap2010:WorkflowViewState.IdRef="If_6">
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                  <ui:LogMessage DisplayName="Log: auffaellige Zeile" Level="Warn" Message="[&quot;Zeile &quot; &amp; intZeile.ToString &amp; &quot; (&quot; &amp; strIsin &amp; &quot;): &quot; &amp; strStatus &amp; &quot; - &quot; &amp; strHinweis]" sap2010:WorkflowViewState.IdRef="LogMessage_9"/>
+                </Sequence>
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:LogMessage DisplayName="Log: Ergebnis" Level="Info" Message="[&quot;Pruefung beendet: OK=&quot; &amp; intOk.ToString &amp; &quot;, Pruefen=&quot; &amp; intPruefen.ToString &amp; &quot;, Fehler=&quot; &amp; intFehler.ToString]" sap2010:WorkflowViewState.IdRef="LogMessage_14"/>
+    <TryCatch DisplayName="Ergebnisdateien schreiben" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <ui:CreateDirectory DisplayName="Ausgabeordner anlegen (falls noetig)" Path="[strAusgabeOrdner]" sap2010:WorkflowViewState.IdRef="CreateDirectory_1"/>
+          <InvokeMethod DisplayName="Alte Upload-Datei entfernen" MethodName="Delete" TargetType="si:File" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+            <InArgument x:TypeArguments="x:String">[strUploadPfad]</InArgument>
+          </InvokeMethod>
+          <InvokeMethod DisplayName="Altes Protokoll entfernen" MethodName="Delete" TargetType="si:File" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+            <InArgument x:TypeArguments="x:String">[strProtokollPfad]</InArgument>
+          </InvokeMethod>
+          <excel:WriteRange AddHeaders="True" DataTable="[dtUpload]" DisplayName="Upload_TRM.xlsx schreiben (Write Range Workbook)" SheetName="[&quot;Upload&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[strUploadPfad]" sap2010:WorkflowViewState.IdRef="WriteRange_1"/>
+          <excel:WriteRange AddHeaders="True" DataTable="[dtProtokoll]" DisplayName="Protokoll.xlsx schreiben (Write Range Workbook)" SheetName="[&quot;Protokoll&quot;]" StartingCell="[&quot;A1&quot;]" WorkbookPath="[strProtokollPfad]" sap2010:WorkflowViewState.IdRef="WriteRange_2"/>
+          <ui:LogMessage DisplayName="Log: Ausgabedateien" Level="Info" Message="[&quot;Ausgabe geschrieben: &quot; &amp; strUploadPfad &amp; &quot; und &quot; &amp; strProtokollPfad]" sap2010:WorkflowViewState.IdRef="LogMessage_10"/>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_4">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception"/>
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <ui:LogMessage DisplayName="Log: Fehler beim Schreiben" Level="Error" Message="[&quot;Schreiben der Ausgabe fehlgeschlagen: &quot; &amp; exception.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_11"/>
+              <Rethrow DisplayName="Fehler weiterwerfen (Rethrow)" sap2010:WorkflowViewState.IdRef="Rethrow_3"/>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <Assign DisplayName="Zusammenfassung zusammenstellen" sap2010:WorkflowViewState.IdRef="Assign_32">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strZusammenfassung]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Marktkursimport abgeschlossen (fiktive Daten)" &amp; Environment.NewLine &amp; Environment.NewLine &amp; "OK: " &amp; intOk.ToString &amp; Environment.NewLine &amp; "Prüfen: " &amp; intPruefen.ToString &amp; Environment.NewLine &amp; "Fehler: " &amp; intFehler.ToString &amp; Environment.NewLine &amp; Environment.NewLine &amp; "Upload: " &amp; strUploadPfad &amp; Environment.NewLine &amp; "Protokoll: " &amp; strProtokollPfad]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:MessageBox Caption="Marktkursimport (Demo)" ChosenButton="{x:Null}" DisplayName="Zusammenfassung anzeigen (Message Box)" Text="[strZusammenfassung]" sap2010:WorkflowViewState.IdRef="MessageBox_1"/>
+    <ui:LogMessage DisplayName="Log: Ende" Level="Info" Message="[&quot;Marktkursimport beendet.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_15"/>
+  </Sequence>
+</Activity>
