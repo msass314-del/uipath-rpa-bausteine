@@ -4,7 +4,7 @@ Stand: 14.12.2026
 
 ## Repository
 
-https://github.com/msass314-del/uipath-rpa-bausteine (geplant – Stand 14.12.2026 noch nicht angelegt und nicht gepusht, siehe Offene Punkte)
+https://github.com/msass314-del/uipath-rpa-bausteine (öffentlich angelegt und gepusht am 14.12.2026)
 
 ## Kurzfazit
 
@@ -52,7 +52,7 @@ Das entspricht exakt dem erwarteten Ergebnis **156 OK / 2 Prüfen / 2 Fehler**. 
 
 ## Offene Punkte und Empfehlungen (nächste Schritte)
 
-1. **Repository veröffentlichen:** Das öffentliche GitHub-Repository `msass314-del/uipath-rpa-bausteine` muss noch angelegt werden (leer, ohne automatisches README/Lizenz). Danach den Stand pushen und hier sowie in der README den Link bestätigen.
+1. **Repository veröffentlicht (erledigt 14.12.2026):** https://github.com/msass314-del/uipath-rpa-bausteine
 2. **Studio-Lauf unter Windows:** Jedes Projekt in UiPath Studio 2024.10+ öffnen, Pakete wiederherstellen, **Validate File** / **Analyze File** (Workflow Analyzer) ausführen und Fehler beheben. Erwartbar sind vor allem kleinere Abweichungen bei Eigenschaftsnamen, weil die XAML ohne Studio geschrieben wurde. Besonders prüfen:
    - *Wait for Download* (`ui:GetLastDownloadedFile`): Eigenschaften `DownloadsFolder` und `File`, ggf. auf `FileResource` umstellen.
    - *Extract Table Data* (`uix:NExtractData`): Metadaten mit dem Assistenten neu erzeugen (Anzeigename „TODO Indicate“).

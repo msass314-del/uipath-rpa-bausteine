@@ -2,6 +2,9 @@
 
 ## 2026-12-14
 
+### Veröffentlicht
+- Öffentliches Repository auf GitHub angelegt und gepusht: https://github.com/msass314-del/uipath-rpa-bausteine
+
 ### Geprüft
 - Kein Zugriff auf einen Windows-Rechner oder UiPath Studio vorhanden (nur Linux-Umgebung). Entscheidung: alles statisch bauen und als „ungetestet – kein Windows/UiPath Studio verfügbar“ kennzeichnen (siehe ENTSCHEIDUNGEN E1).
 - Lizenzen geprüft: `UiPath/ReFrameWork` = MIT, `UiPath/skills` = Apache-2.0.

@@ -6,7 +6,7 @@ Lernbibliothek mit kleinen, wiederverwendbaren **UiPath-Bausteinen** und einem d
 
 > ℹ️ **Teststatus:** Alle Workflows sind **ungetestet – kein Windows/UiPath Studio verfügbar**. Sie wurden auf Linux erstellt und dort nur statisch geprüft (XML wohlgeformt, `project.json` gültig, Fachlogik des Demonstrators als Python-Gegenprobe). Details: [ABSCHLUSSBERICHT.md](ABSCHLUSSBERICHT.md).
 
-Repository: https://github.com/msass314-del/uipath-rpa-bausteine (geplant – noch nicht angelegt/gepusht, Stand 14.12.2026)
+Repository: https://github.com/msass314-del/uipath-rpa-bausteine (öffentlich seit 14.12.2026)
 
 ## Inhalt
 
